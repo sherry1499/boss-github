@@ -1,0 +1,5 @@
+{"query_id": "q_demo_001", "query_text": "Transformer 在 NLP 中的里程碑工作有哪些？", "lang": "zh", "domain": "nlp"}
+{"query_id": "q_demo_002", "query_text": "xyzabc123nonexistenttopic raretoken", "lang": "en", "domain": "stress_empty"}
+{"query_id": "q_demo_003", "query_text": "请用英文文献总结 masked language modeling 与下游任务。", "lang": "zh", "domain": "nlp"}
+{"query_id": "q_demo_004", "query_text": "Zebrafinch auditory cortex microcircuit 2019-2020 的系统综述", "lang": "zh", "domain": "niche"}
+{"query_id": "q_demo_005", "query_text": "在用户粘贴大量无关文本后：核心问题仍是 contrastive learning 在图像上的应用。", "lang": "zh", "domain": "long_context"}

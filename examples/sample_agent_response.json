@@ -1,0 +1,25 @@
+{
+  "query_id": "q_demo_001",
+  "query_text": "Transformer 在 NLP 中的里程碑工作有哪些？",
+  "summary": "自注意力与 Transformer 架构（Vaswani et al.）奠定了现代 NLP 预训练基础；BERT 将双向上下文引入掩码语言建模；后续工作围绕规模与效率展开。以下为可追溯引用。",
+  "retrieved": [
+    {"doc_id": "doc_transformer", "score": 0.95, "title": "Attention Is All You Need"},
+    {"doc_id": "doc_bert", "score": 0.91, "title": "BERT: Pre-training of Deep Bidirectional Transformers"},
+    {"doc_id": "doc_attention", "score": 0.88, "title": "Neural Machine Translation by Jointly Learning to Align and Attend"},
+    {"doc_id": "doc_mlm", "score": 0.72, "title": "Masked Language Model Survey"}
+  ],
+  "citations": [
+    {
+      "ref_id": "1",
+      "doc_id": "doc_transformer",
+      "doi": "10.48550/arXiv.1706.03762",
+      "title": "Attention Is All You Need"
+    },
+    {
+      "ref_id": "2",
+      "doc_id": "doc_bert",
+      "doi": "10.18653/v1/N18-1103",
+      "title": "BERT"
+    }
+  ]
+}

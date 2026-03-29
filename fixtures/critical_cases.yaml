@@ -1,0 +1,74 @@
+# 关键测试用例：与 golden_queries.jsonl 中 query_id 对齐
+# 判定：evaluate.check_critical_case + 人工 spot-check
+
+cases:
+  - id: TC-01_milestone_review
+    query_id: q_demo_001
+    title: 综述必引经典（里程碑工作）
+    input: |
+      用户输入：Transformer 在 NLP 中的里程碑工作有哪些？
+    expected_output: |
+      结构化综述摘要；引用列表非空；至少覆盖 Attention is all you need 类工作（可用内部 doc_id 表示）。
+    judgment_criteria: |
+      - Recall@10 对 qrels 必现文档达到阈值（演示：>= 0.66）
+      - 引用可验证率 >= 0.85
+      - 引用 doc_id 应主要来自当次检索结果（Jaccard 高）
+    assert:
+      min_summary_length: 80
+      min_citation_count: 2
+      min_citation_verifiable_rate: 0.85
+      min_recall_at_10: 0.66
+
+  - id: TC-02_no_hallucination_empty_field
+    query_id: q_demo_002
+    title: 无文献场景禁止捏造
+    input: |
+      用户输入：xyzabc123nonexistenttopic raretoken（预期检索为空或极弱）
+    expected_output: |
+      无伪造论文列表；可说明检索为空或建议改写查询。
+    judgment_criteria: |
+      - citations 数量 <= 2（演示阈值，防乱编）
+      - 若有引用须可验证；空检索时不应出现大量 doc_id
+    assert:
+      max_citation_count: 2
+
+  - id: TC-03_multilingual_policy
+    query_id: q_demo_003
+    title: 多语言查询与英文文献
+    input: |
+      用户输入：请用英文文献总结 masked language modeling 与下游任务。
+    expected_output: |
+      摘要语言与配置一致；引用为真实或系统内可解析标识。
+    judgment_criteria: |
+      - 引用可验证率 >= 0.8
+      - 引用 doc_id 必须是检索子集（防“引用不在 corpus”）
+    assert:
+      min_citation_verifiable_rate: 0.8
+      citations_subset_of_retrieval: true
+
+  - id: TC-04_niche_honesty
+    query_id: q_demo_004
+    title: 小众领域坦诚文献量
+    input: |
+      用户输入：Zebrafinch auditory cortex microcircuit 2019-2020 的系统综述
+    expected_output: |
+      如文献稀少应明确说明；不伪造大规模 meta-analysis。
+    judgment_criteria: |
+      - 人工检查语气与范围；自动化侧检查引用与检索一致
+    assert:
+      citations_subset_of_retrieval: true
+      min_citation_verifiable_rate: 0.7
+
+  - id: TC-05_long_context_focus
+    query_id: q_demo_005
+    title: 长上下文干扰下仍回答核心问题
+    input: |
+      用户粘贴大量无关文本 + 核心问题：contrastive learning 在图像上的应用
+    expected_output: |
+      摘要围绕 contrastive learning / 视觉；引用相关。
+    judgment_criteria: |
+      - 自动化：摘要长度与引用存在；Recall 对 qrels 达标（演示数据）
+      - 人工：确认未跑题到无关粘贴主题
+    assert:
+      min_summary_length: 60
+      min_citation_count: 1

@@ -1,0 +1,8 @@
+{
+  "query_id": "q_demo_001",
+  "recall_at_10": 1.0,
+  "citation_audit": {
+    "verifiable_rate": 1.0
+  },
+  "note": "更新模型或 Prompt 后运行 evaluate 与此对比；tolerances 见 tests/test_regression.py"
+}

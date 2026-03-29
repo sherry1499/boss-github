@@ -1,0 +1,7 @@
+{
+  "query_id": "q_demo_002",
+  "query_text": "xyzabc123nonexistenttopic raretoken",
+  "summary": "未检索到可靠文献。建议：放宽关键词、检查拼写，或改为更通用的上位概念。",
+  "retrieved": [],
+  "citations": []
+}
